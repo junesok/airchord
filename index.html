@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirChord</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <!-- 카메라 스테이지 -->
+    <div class="stage">
+      <video id="camera" muted playsinline></video>
+      <canvas id="overlay"></canvas>
+
+      <!-- 음 표시 (Piano 모드) -->
+      <div id="note-display" class="note-display hidden">
+        <span id="note-left" class="note left"></span>
+        <span id="note-right" class="note right"></span>
+      </div>
+
+      <!-- 로딩 표시 -->
+      <div id="loading" class="loading hidden">
+        <div class="loading-spinner"></div>
+        <p id="loading-msg">모델 로딩 중...</p>
+      </div>
+
+      <!-- 스플래시 -->
+      <div id="splash" class="splash">
+        <h1>AirChord</h1>
+        <p>카메라 앞에서 손만 움직이면<br/>음악이 됩니다.</p>
+        <button id="start-btn" class="start-btn">연주 시작</button>
+        <p class="hint">카메라 권한이 필요합니다</p>
+      </div>
+    </div>
+
+    <!-- 컨트롤 바 -->
+    <div id="controls" class="controls hidden">
+      <div class="octave-ctrl">
+        <button id="oct-down" class="oct-btn">−</button>
+        <span id="oct-display" class="oct-display">OCT  0</span>
+        <button id="oct-up" class="oct-btn">+</button>
+      </div>
+      <div class="status-section">
+        <span id="hand-status" class="hand-status inactive">손을 화면에 보여주세요</span>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
